@@ -1,0 +1,4 @@
+NAME                        READY   STATUS    RESTARTS        AGE   LABELS
+backend-c9997fb8f-ksxq8     1/1     Running   17 (3m4s ago)   10d   app=backend,pod-template-hash=c9997fb8f
+database-869d4945dc-g8nlx   1/1     Running   17 (3m4s ago)   10d   app=database,pod-template-hash=869d4945dc
+frontend-7ff94498fc-thmj9   1/1     Running   17 (3m4s ago)   10d   app=frontend,pod-template-hash=7ff94498fc

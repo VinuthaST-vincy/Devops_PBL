@@ -1,0 +1,4 @@
+NAME                        POD-SELECTOR   AGE
+allow-backend-to-database   app=database   53s
+allow-frontend-to-backend   app=backend    54s
+default-deny-ingress        <none>         90s

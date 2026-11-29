@@ -1,0 +1,41 @@
+---
+- name: Deploy Kubernetes NetworkPolicies (zero-trust segmentation)
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_namespace: netpol-lab
+    kube_context: kind-netpol-lab
+    policy_state: present        # use "absent" to remove the policies
+    policy_files:
+      - 00-default-deny.yaml
+      - 01-allow-frontend-to-backend.yaml
+      - 02-allow-backend-to-database.yaml
+
+  tasks:
+    - name: Make sure the target namespace exists
+      kubernetes.core.k8s_info:
+        context: "{{ kube_context }}"
+        kind: Namespace
+        name: "{{ lab_namespace }}"
+      register: ns_check
+      failed_when: ns_check.resources | length == 0
+
+    - name: Apply the NetworkPolicies
+      kubernetes.core.k8s:
+        context: "{{ kube_context }}"
+        state: "{{ policy_state }}"
+        src: "{{ playbook_dir }}/../k8s/{{ item }}"
+      loop: "{{ policy_files }}"
+
+    - name: Wait for the CNI to enforce the changes
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Run the allow/deny test matrix
+      ansible.builtin.command: "{{ playbook_dir }}/../test-matrix.sh"
+      register: matrix
+      changed_when: false
+
+    - name: Show the test results
+      ansible.builtin.debug:
+        var: matrix.stdout_lines

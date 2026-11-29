@@ -1,0 +1,41 @@
+Name:         allow-backend-to-database
+Namespace:    netpol-lab
+Created on:   2026-11-29 16:45:21 +0530 IST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=database
+  Allowing ingress traffic:
+    To Port: 8080/TCP
+    From:
+      PodSelector: app=backend
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         allow-frontend-to-backend
+Namespace:    netpol-lab
+Created on:   2026-11-29 16:45:20 +0530 IST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=backend
+  Allowing ingress traffic:
+    To Port: 8080/TCP
+    From:
+      PodSelector: app=frontend
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         default-deny-ingress
+Namespace:    netpol-lab
+Created on:   2026-11-29 16:44:44 +0530 IST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
+  Allowing ingress traffic:
+    <none> (Selected pods are isolated for ingress connectivity)
+  Not affecting egress traffic
+  Policy Types: Ingress

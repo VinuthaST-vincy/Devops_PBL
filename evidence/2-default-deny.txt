@@ -1,0 +1,12 @@
+==============================================
+ Network Policy Test Matrix  -  Sun Nov 29 04:44:54 PM IST 2026
+==============================================
+--- Required paths (from project brief) ---
+frontend     -> backend     expected: ALLOW  actual: DENY   FAIL
+backend      -> database    expected: ALLOW  actual: DENY   FAIL
+frontend     -> database    expected: DENY   actual: DENY   PASS
+--- Reverse paths (should all be denied) ---
+backend      -> frontend    expected: DENY   actual: DENY   PASS
+database     -> backend     expected: DENY   actual: DENY   PASS
+database     -> frontend    expected: DENY   actual: DENY   PASS
+==============================================

@@ -1,0 +1,40 @@
+
+PLAY [Deploy Kubernetes NetworkPolicies (zero-trust segmentation)] *************
+
+TASK [Make sure the target namespace exists] ***********************************
+ok: [localhost]
+
+TASK [Apply the NetworkPolicies] ***********************************************
+changed: [localhost] => (item=00-default-deny.yaml)
+changed: [localhost] => (item=01-allow-frontend-to-backend.yaml)
+changed: [localhost] => (item=02-allow-backend-to-database.yaml)
+
+TASK [Wait for the CNI to enforce the changes] *********************************
+Pausing for 10 seconds
+(ctrl+C then 'C' = continue early, ctrl+C then 'A' = abort)
+ok: [localhost]
+
+TASK [Run the allow/deny test matrix] ******************************************
+ok: [localhost]
+
+TASK [Show the test results] ***************************************************
+ok: [localhost] => {
+    "matrix.stdout_lines": [
+        "==============================================",
+        " Network Policy Test Matrix  -  Thu Nov 19 04:24:29 PM IST 2026",
+        "==============================================",
+        "--- Required paths (from project brief) ---",
+        "frontend     -> backend     expected: ALLOW  actual: ALLOW  PASS",
+        "backend      -> database    expected: ALLOW  actual: ALLOW  PASS",
+        "frontend     -> database    expected: DENY   actual: ALLOW  FAIL",
+        "--- Reverse paths (should all be denied) ---",
+        "backend      -> frontend    expected: DENY   actual: ALLOW  FAIL",
+        "database     -> backend     expected: DENY   actual: ALLOW  FAIL",
+        "database     -> frontend    expected: DENY   actual: ALLOW  FAIL",
+        "=============================================="
+    ]
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
