@@ -49,7 +49,7 @@ netpol-lab/
 │   ├── inventory.ini
 │   └── deploy-policies.yml
 ├── test-matrix.sh                       tests all 6 paths
-├── run-demo.sh                          one-command automation
+├── run-demoo.sh                          one-command automation
 ├── kind-config.yaml
 └── evidence/                            saved test output
 ```
